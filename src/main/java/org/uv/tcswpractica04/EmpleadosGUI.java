@@ -202,7 +202,7 @@ public class EmpleadosGUI extends javax.swing.JInternalFrame {
             pojo.setDireccion(txtDireccion.getText());
             pojo.setTelefono(txtTelefono.getText());
 
-            DAOEmpleados dao = new DAOEmpleados();
+          
             boolean res = dao.guardar(pojo);
 
             if (res) {
