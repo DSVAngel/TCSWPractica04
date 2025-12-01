@@ -56,7 +56,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
         setMaximumSize(new java.awt.Dimension(650, 450));
         setPreferredSize(new java.awt.Dimension(650, 450));
 
-        btnNombre.setText("Nombre");
+        btnNombre.setText("Nombre:");
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -85,7 +85,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
             }
         });
 
-        lblClave.setText("Clave");
+        lblClave.setText("Clave:");
 
         btnVincularEmpleado.setText("Vincular empleado");
         btnVincularEmpleado.addActionListener(new java.awt.event.ActionListener() {
@@ -130,11 +130,9 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
                     .addComponent(btnVincularEmpleado, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addGap(15, 15, 15)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnVerEmpleado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnVerEmpleado))
+                .addContainerGap(9, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
@@ -189,10 +187,9 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
 
     private void btnVerDepartamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerDepartamentosActionPerformed
         try {
-            DAODepartamentos dao = new DAODepartamentos();
             List<Departamentos> departamentos = dao.findAll();
 
-            String[] columnas = {"Clave", "Nombre"};
+            String[] columnas = {"Clave ", "Nombre "};
             DefaultTableModel modeloDepartamentos = new DefaultTableModel(null, columnas);
 
             // 3. Llenar el modelo con los datos de los departamentos
@@ -207,7 +204,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
             jTable1.setModel(modeloDepartamentos);
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error al cargar los departamentos: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error al cargar los departamentos: " + ex.getMessage(), "Error al cargar", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnVerDepartamentosActionPerformed
 
@@ -232,7 +229,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
                 return;
             }
 
-            String[] columnas = {"Clave", "Nombre", "Direccion"};
+            String[] columnas = {"Clave  ", "Nombre", "Direccion"};
             DefaultTableModel modeloEmpleados = new DefaultTableModel(null, columnas);
 
             // CORRECCIÓN: El bucle ahora usa la variable correcta 'empleadosDisponibles'
@@ -267,7 +264,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
                     dialogo.dispose();
 
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(dialogo, "Error al mover el empleado: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(dialogo, "Error al mover el empleado: " + ex.getMessage(), "Error al mover", JOptionPane.ERROR_MESSAGE);
                 }
             });
 
@@ -276,7 +273,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
             dialogo.setVisible(true);
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage(), "Error ", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnVincularEmpleadoActionPerformed
 
@@ -298,7 +295,6 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
         if (confirmacion == JOptionPane.YES_OPTION) {
             try {
                 Long idDeptoAEliminar = (Long) jTable1.getValueAt(filaSeleccionada, 0);
-                DAODepartamentos dao = new DAODepartamentos();
                 dao.eliminar(idDeptoAEliminar);
 
                 JOptionPane.showMessageDialog(this, "Departamento eliminado correctamente.");
@@ -306,7 +302,7 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
                 cargarDepartamentos();
 
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "Error al eliminar el departamento: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Error al eliminar el departamento: " + ex.getMessage(), "Error al eliminar", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -348,7 +344,6 @@ public class DepartamentoGUI extends javax.swing.JInternalFrame {
 
     private void cargarDepartamentos() {
         try {
-            DAODepartamentos dao = new DAODepartamentos();
             List<Departamentos> listaDepartamentos = dao.findAll();
 
             String[] columnas = {"Clave", "Nombre"};

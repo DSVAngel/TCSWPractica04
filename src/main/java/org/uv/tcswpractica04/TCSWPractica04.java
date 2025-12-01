@@ -11,7 +11,7 @@
      *
      * @author Sova
      */
-    public class TCSWPractica0 {
+    public class TCSWPractica04 {
 
         public static void main(String[] args) {
             Departamentos dep = new Departamentos();
@@ -29,7 +29,6 @@
             Transaction t = session.beginTransaction();
             session.save(emp);
             t.commit();
-            System.out.println("Se guardo");
 
             session.close();
 
